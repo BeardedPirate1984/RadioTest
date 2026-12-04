@@ -4,7 +4,8 @@ import android.os.Bundle;
 import android.widget.Button;
 import android.widget.RadioButton;
 import android.widget.RadioGroup;
-import android.widget.TextView;import android.widget.Toast;
+import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -23,6 +24,9 @@ public class MainActivity extends AppCompatActivity {
     RadioButton r1, r2, r3, r4;
     RadioButton[] radioButtons;
     int currentQuestion = 0;
+    int points = 0;
+    boolean isChecking = false;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -46,33 +50,50 @@ public class MainActivity extends AppCompatActivity {
         createQuestions();
         displayQuestions();
         nextButton.setOnClickListener(view -> {
-            checkAnswers();
-            if (currentQuestion >= questions.size() - 1){
-                return;
+            if (!isChecking){
+                checkAnswers();
+                if (currentQuestion >= questions.size() - 1) {
+                    isChecking = true;
+                    for (int i = 0; i < questions.size() - 1; i++){
+                        if (questions.get(i).getCorrectAnswer() == questions.get(i).getGivenAnswer()){
+                            points++;
+                        }
+                    }
+                    Toast.makeText(MainActivity.this, "Ilość punktów: " + points, Toast.LENGTH_SHORT).show();
+
+                }
+                else{
+                    currentQuestion++;
+                    displayQuestions();
+                    radio.clearCheck();
+                }
+
             }
-            currentQuestion++;
-            displayQuestions();
-            radio.clearCheck();
+            else{
+
+            }
         });
 
     }
 
-    private void createQuestions(){
+    private void createQuestions() {
         questions.add(new Question("How much wood", "Jszla sasza", "Po szose", "Could a woodchuck chuck", "If could chuck", 2));
         questions.add(new Question("Czyje 12 przykazań", "Kozacki", "Trela", "Kubuś", "Wysocki", 1));
         questions.add(new Question("Best distro", "Arch(btw)", "Debian", "Bubuntu", "Fedora", 0));
         questions.add(new Question("DriveHard CEO", "Jan Wieprz", "Chad Jee Pity", "George G. Gool", "John Linux", 3));
     }
-    private void displayQuestions(){
+
+    private void displayQuestions() {
         text.setText(questions.get(currentQuestion).getQuestionText());
         r1.setText(questions.get(currentQuestion).getAnswers().get(0));
         r2.setText(questions.get(currentQuestion).getAnswers().get(1));
         r3.setText(questions.get(currentQuestion).getAnswers().get(2));
         r4.setText(questions.get(currentQuestion).getAnswers().get(3));
     }
-    private void checkAnswers(){
-        for (int i = 0; i < radioButtons.length; i++){
-            if (radioButtons[i].isChecked()){
+
+    private void checkAnswers() {
+        for (int i = 0; i < radioButtons.length; i++) {
+            if (radioButtons[i].isChecked()) {
                 questions.get(currentQuestion).setGivenAnswer(i);
                 Toast.makeText(MainActivity.this, "udzialono odpowiedzi " + questions.get(currentQuestion).getAnswers().get(i), Toast.LENGTH_SHORT).show();
             }
