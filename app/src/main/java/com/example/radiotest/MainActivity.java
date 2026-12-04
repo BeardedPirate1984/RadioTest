@@ -4,7 +4,7 @@ import android.os.Bundle;
 import android.widget.Button;
 import android.widget.RadioButton;
 import android.widget.RadioGroup;
-import android.widget.TextView;
+import android.widget.TextView;import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -21,6 +21,7 @@ public class MainActivity extends AppCompatActivity {
 
     RadioGroup radio;
     RadioButton r1, r2, r3, r4;
+    RadioButton[] radioButtons;
     int currentQuestion = 0;
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -39,14 +40,19 @@ public class MainActivity extends AppCompatActivity {
         r2 = findViewById(R.id.radioButton2);
         r3 = findViewById(R.id.radioButton3);
         r4 = findViewById(R.id.radioButton4);
-        RadioButton[] radioButtons = new RadioButton[]{
+        radioButtons = new RadioButton[]{
                 r1, r2, r3, r4
         };
         createQuestions();
         displayQuestions();
         nextButton.setOnClickListener(view -> {
+            checkAnswers();
+            if (currentQuestion >= questions.size() - 1){
+                return;
+            }
             currentQuestion++;
             displayQuestions();
+            radio.clearCheck();
         });
 
     }
@@ -63,5 +69,13 @@ public class MainActivity extends AppCompatActivity {
         r2.setText(questions.get(currentQuestion).getAnswers().get(1));
         r3.setText(questions.get(currentQuestion).getAnswers().get(2));
         r4.setText(questions.get(currentQuestion).getAnswers().get(3));
+    }
+    private void checkAnswers(){
+        for (int i = 0; i < radioButtons.length; i++){
+            if (radioButtons[i].isChecked()){
+                questions.get(currentQuestion).setGivenAnswer(i);
+                Toast.makeText(MainActivity.this, "udzialono odpowiedzi " + questions.get(currentQuestion).getAnswers().get(i), Toast.LENGTH_SHORT).show();
+            }
+        }
     }
 }
