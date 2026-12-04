@@ -42,10 +42,26 @@ public class MainActivity extends AppCompatActivity {
         RadioButton[] radioButtons = new RadioButton[]{
                 r1, r2, r3, r4
         };
+        createQuestions();
+        displayQuestions();
+        nextButton.setOnClickListener(view -> {
+            currentQuestion++;
+            displayQuestions();
+        });
+
     }
 
     private void createQuestions(){
-        questions.add(new Question("How much wood", "Jszla sasza", "Po szose", "Could a woodchuck chuk", "If could chuck", 2));
-
+        questions.add(new Question("How much wood", "Jszla sasza", "Po szose", "Could a woodchuck chuck", "If could chuck", 2));
+        questions.add(new Question("Czyje 12 przykazań", "Kozacki", "Trela", "Kubuś", "Wysocki", 1));
+        questions.add(new Question("Best distro", "Arch(btw)", "Debian", "Bubuntu", "Fedora", 0));
+        questions.add(new Question("DriveHard CEO", "Jan Wieprz", "Chad Jee Pity", "George G. Gool", "John Linux", 3));
+    }
+    private void displayQuestions(){
+        text.setText(questions.get(currentQuestion).getQuestionText());
+        r1.setText(questions.get(currentQuestion).getAnswers().get(0));
+        r2.setText(questions.get(currentQuestion).getAnswers().get(1));
+        r3.setText(questions.get(currentQuestion).getAnswers().get(2));
+        r4.setText(questions.get(currentQuestion).getAnswers().get(3));
     }
 }
