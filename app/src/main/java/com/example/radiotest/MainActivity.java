@@ -20,6 +20,7 @@ public class MainActivity extends AppCompatActivity {
     Button nextButton;
 
     RadioGroup radio;
+    RadioButton r1, r2, r3, r4;
     int currentQuestion = 0;
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -33,6 +34,14 @@ public class MainActivity extends AppCompatActivity {
         });
         text = findViewById(R.id.textView);
         nextButton = findViewById(R.id.button);
+        radio = findViewById(R.id.radioGroup);
+        r1 = findViewById(R.id.radioButton);
+        r2 = findViewById(R.id.radioButton2);
+        r3 = findViewById(R.id.radioButton3);
+        r4 = findViewById(R.id.radioButton4);
+        RadioButton[] radioButtons = new RadioButton[]{
+                r1, r2, r3, r4
+        };
     }
 
     private void createQuestions(){
